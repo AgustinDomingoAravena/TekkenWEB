@@ -113,6 +113,12 @@ app.get('/api/characters', async (_req, res) => {
   }
 
   const characters = getLocalValidCharacters();
+  if (characters.length === 0) {
+    return res.status(502).json({
+      error: `No se pudo conectar con tekken-api en ${LOCAL_API_URL}`
+    });
+  }
+
   res.set('X-Data-Source', 'local-json-fallback');
   res.set('X-Upstream-Url', localRoot);
   return res.json({
@@ -168,5 +174,5 @@ if (fs.existsSync(clientDistDir)) {
 }
 
 app.listen(PORT, () => {
-  console.log(`TekkenWEB Node.js server escuchando en http://localhost:${PORT}`);
+  console.log(`TekkenWEB Node.js server escuchando en http://localhost:${PORT} (API: ${LOCAL_API_URL})`);
 });

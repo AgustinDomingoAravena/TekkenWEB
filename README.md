@@ -26,3 +26,28 @@ npm start
 ```
 
 Luego abre `http://localhost:3001`.
+
+## Despliegue con Docker
+
+Crear una red compartida para comunicar ambos contenedores:
+
+```bash
+docker network create tekken-net
+```
+
+1. Construir y levantar `tekken-api`:
+
+```bash
+docker build -t tekken-api ../tekken-api
+docker run -d --name tekken-api --network tekken-net -p 3000:3000 tekken-api
+```
+
+2. Construir y levantar `TekkenWEB`:
+
+```bash
+docker build -t tekken-web .
+docker run -d --name tekken-web --network tekken-net -p 3001:3001 -e TEKKEN_API_URL=http://tekken-api:3000 tekken-web
+```
+
+Luego abre `http://localhost:3001`.
+
